@@ -25,12 +25,27 @@ footer{text-align:center;padding:32px;border-top:1px solid var(--line)}
 <p class="lead">Optimize your PC. Customize your experience. Get more from Fortnite.</p>
 <p>An advanced Windows optimization application designed to help improve Fortnite performance, manage system settings, customize resolutions, and simplify your PC optimization experience.</p>
 <div class="row"><a class="btn" href="VRMXLE-Tweaks.zip" download>DOWNLOAD PROJECT VRMXLE</a><a class="btn ghost" href="#features">EXPLORE FEATURES</a></div>
-<p><small>Built for Windows • Designed for Fortnite • Easy to use</small></p></section></header>
+<p class="count" hidden></p><p><small>Built for Windows • Designed for Fortnite • Easy to use</small></p></section></header>
 <section id="about"><h2>About the application</h2><p>PROJECT VRMXLE TWEAKS is a Windows-based Fortnite optimization application designed to give users more control over their PC performance and gaming settings.</p><br><p>It combines system optimization, hardware monitoring, network diagnostics, Fortnite configuration management, and custom resolution tools into one easy-to-use application.</p><br><p>Its goal is to make PC optimization easier, more accessible, and more organized through a clean interface and individually configurable settings.</p></section>
 <section id="features"><h2>Features</h2><div class="grid"><article><h3>Windows tweaks</h3><p>Gaming, input, visual, privacy, service and network settings, each with a toggle.</p></article><article><h3>Review and restore</h3><p>See changes before applying them and undo your latest batch.</p></article><article><h3>Hardware overview</h3><p>Detects your GPU, CPU, RAM, Windows version and Fortnite folder.</p></article><article><h3>Live monitoring</h3><p>CPU, GPU and RAM use, plus ping and jitter.</p></article><article><h3>Resolution changer</h3><p>Presets, custom sizes the driver supports, a saved library and timed auto-revert.</p></article><article><h3>Fortnite-only resolution</h3><p>Switch while Fortnite is in front, then switch back.</p></article><article><h3>Graphics presets</h3><p>Whole-game Fortnite presets with a backup of your settings file.</p></article><article><h3>Power and startup options</h3><p>High performance power plan and startup delay settings.</p></article></div></section>
 <section id="shots" class="s"><h2>Screenshots</h2><div class="grid"><img src="screenshot1.png" alt="Application screenshot 1" onerror="drop(this)"><img src="screenshot2.png" alt="Application screenshot 2" onerror="drop(this)"><img src="screenshot3.png" alt="Application screenshot 3" onerror="drop(this)"></div></section>
 <section id="faq"><h2>FAQ</h2><details><summary>Will it raise my FPS?</summary><p>It depends on your PC. Many tweaks cover privacy or comfort and will not change FPS. Measure before and after.</p></details><details><summary>How do I install it?</summary><p>Download the zip, choose Extract All, then run Build VRMXLE.bat. It builds the app on your PC and adds a desktop shortcut.</p></details><details><summary>Why does Windows warn me or ask for administrator access?</summary><p>The app is unsigned. Some settings need administrator rights. Create a restore point before applying tweaks.</p></details><details><summary>Can it make only builds look simple?</summary><p>No. Fortnite has no setting for builds alone.</p></details><details><summary>Does stretched resolution work in ranked?</summary><p>Competitive modes are restricted to 16:9.</p></details><details><summary>Is it affiliated with Epic Games?</summary><p>No. It is an independent project. Fortnite is a trademark of Epic Games.</p></details></section>
-<section id="download" style="text-align:center"><h2>Download</h2><p>Free zip for Windows. Extract it, then run <b>Build VRMXLE.bat</b>.</p><div class="row"><a class="btn" href="VRMXLE-Tweaks.zip" download>DOWNLOAD PROJECT VRMXLE</a></div></section>
+<section id="download" style="text-align:center"><h2>Download</h2><p class="count" hidden></p><p>Free zip for Windows. Extract it, then run <b>Build VRMXLE.bat</b>.</p><div class="row"><a class="btn" href="VRMXLE-Tweaks.zip" download>DOWNLOAD PROJECT VRMXLE</a></div></section>
 <footer><p>PROJECT VRMXLE TWEAKS. Not affiliated with Epic Games.</p></footer>
 <script>function drop(i){i.remove();if(!document.querySelector('#shots img'))document.querySelectorAll('.s').forEach(e=>e.remove())}</script>
-</body></html>
+<script>
+(function(){
+  var owner=location.hostname.split('.')[0], repo=location.pathname.split('/')[1]||location.hostname;
+  fetch('https://api.github.com/repos/'+owner+'/'+repo+'/releases?per_page=100')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(list){
+      var total=0, latest='';
+      list.forEach(function(rel){rel.assets.forEach(function(x){
+        if(x.name==='VRMXLE-Tweaks.zip'&&!rel.draft){total+=x.download_count;if(!latest&&!rel.prerelease)latest=x.browser_download_url}
+      })});
+      if(!latest)return;
+      document.querySelectorAll('a[download]').forEach(function(l){l.href=latest});
+      document.querySelectorAll('.count').forEach(function(p){p.textContent=total.toLocaleString()+(total===1?' download':' downloads');p.hidden=false});
+    }).catch(function(){});
+})();
+</script></body></html>
