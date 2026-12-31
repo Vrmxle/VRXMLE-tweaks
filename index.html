@@ -6,7 +6,7 @@ nav{position:sticky;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:24px;alig
 nav a{color:#fff;text-decoration:none;font-weight:600}nav a:hover{color:var(--pink)}nav img{width:40px;border-radius:10px}.brand{display:flex;gap:10px;align-items:center;margin-right:auto}
 .btn{display:inline-flex;gap:10px;align-items:center;padding:10px 26px;border-radius:40px;border:1px solid #ff8fd0;background:linear-gradient(135deg,#ff6cc4,#e5258f);color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 0 22px #ff3fae88}
 .btn:hover{filter:brightness(1.15)}.big{padding:14px 34px;font-size:1.05rem}.ghost{background:#10021aaa;box-shadow:none}
-header{margin-top:-80px;padding:120px 24px 40px;text-align:center;background:linear-gradient(transparent 70%,#10021a),url(hero.jpg) center top/cover no-repeat}
+header{margin-top:-80px;padding:120px 24px 40px;text-align:center;background:linear-gradient(transparent 70%,#10021a),url(hero2.jpg) center top/cover no-repeat}
 header>p{max-width:680px;margin:0 auto;color:#ecd6e8}
 .logo{width:150px;height:150px;margin:0 auto 14px;padding:12px;border-radius:36px;border:2px solid var(--pink);box-shadow:0 0 45px #ff3fae;background:#14031a}.logo img{width:100%}
 h1{font-size:clamp(2.2rem,6.5vw,4.8rem);font-style:italic;font-weight:900;line-height:1.1;text-shadow:0 0 24px #000}
@@ -66,9 +66,9 @@ body.still header::before,body.still .logo{animation:none}body.still #petals{dis
 (function(){
   var c=document.getElementById('petals'),g=c.getContext('2d'),w,h,p=[],last=0;
   function size(){w=c.width=innerWidth;h=c.height=innerHeight}
-  function make(y){return{x:Math.random()*w,y:y,s:3+Math.random()*6,v:25+Math.random()*45,a:Math.random()*6,spin:.5+Math.random()*1.5}}
+  function make(y){return{x:Math.random()*w,y:y,s:4+Math.random()*8,v:25+Math.random()*45,a:Math.random()*6,spin:.5+Math.random()*1.5}}
   addEventListener('resize',size);size();
-  for(var i=0,n=w<700?22:50;i<n;i++)p.push(make(Math.random()*h));
+  for(var i=0,n=w<700?28:70;i<n;i++)p.push(make(Math.random()*h));
   function draw(t){
     var dt=Math.min((t-last)/1000,.05);last=t;g.clearRect(0,0,w,h);
     p.forEach(function(q,i){
