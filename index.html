@@ -57,12 +57,13 @@ header::before{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-even
 @keyframes drift{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
 .logo{animation:pulse 3s ease-in-out infinite alternate}
 @keyframes pulse{from{box-shadow:0 0 22px #ff3fae}to{box-shadow:0 0 65px #ff3fae}}
-@media(prefers-reduced-motion:reduce){header::before,.logo{animation:none}#petals{display:none}}
+body.still header::before,body.still .logo{animation:none}body.still #petals{display:none}
+#motion{position:fixed;right:14px;bottom:14px;z-index:4;padding:8px 14px;border-radius:30px;border:1px solid #ff5fbd;background:#1c0620ee;color:#fff;font:600 13px system-ui;cursor:pointer}
 </style>
 <canvas id="petals" aria-hidden="true"></canvas>
+<button id="motion" type="button">Pause animation</button>
 <script>
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var c=document.getElementById('petals'),g=c.getContext('2d'),w,h,p=[],last=0;
   function size(){w=c.width=innerWidth;h=c.height=innerHeight}
   function make(y){return{x:Math.random()*w,y:y,s:3+Math.random()*6,v:25+Math.random()*45,a:Math.random()*6,spin:.5+Math.random()*1.5}}
@@ -79,6 +80,8 @@ header::before{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-even
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+  var btn=document.getElementById('motion');
+  btn.onclick=function(){var off=document.body.classList.toggle('still');btn.textContent=off?'Play animation':'Pause animation'};
 })();
 </script>
 </body></html>
