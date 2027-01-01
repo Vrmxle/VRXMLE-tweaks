@@ -1,0 +1,18 @@
+name: Send zip to Discord
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the zip and post it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern VRMXLE-Tweaks.zip
+          curl --fail -F "files[0]=@VRMXLE-Tweaks.zip" "$HOOK"
