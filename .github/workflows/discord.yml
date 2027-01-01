@@ -15,4 +15,5 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern VRMXLE-Tweaks.zip
-          curl --fail -F "files[0]=@VRMXLE-Tweaks.zip" "$HOOK"
+          MESSAGE=$(printf '# 💜 %s\n**New version, download here** ⬇️' "$TAG")
+          curl --fail --form-string "content=$MESSAGE" -F "files[0]=@VRMXLE-Tweaks.zip" "$HOOK"
