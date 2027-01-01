@@ -102,12 +102,12 @@ body{background:#07040f}
 nav a{transition:transform .2s,text-shadow .2s}nav a:hover{transform:translateY(-2px);text-shadow:0 0 12px #c084fc}
 .tile,#features article{transition:transform .25s,box-shadow .25s}.tile:hover,#features article:hover{transform:translateY(-6px);box-shadow:0 10px 30px #7c3aed66}
 body.still #glow i{animation:none}body.still #trail{display:none}
-@media(prefers-reduced-motion:reduce){#glow i{animation:none}#trail{display:none}.btn,.btn::after,.tile,nav a{transition:none}}
+@media(prefers-reduced-motion:reduce){#glow::after{animation:none}.btn,.btn::after,.tile,nav a{transition:none}}
 </style>
-<div id="glow" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="trail" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div><canvas id="trail" aria-hidden="true"></canvas>
 <script>
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
+  if(!matchMedia('(pointer: fine)').matches)return;
   var c=document.getElementById('trail'),g=c.getContext('2d'),pts=[],running=false;
   function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
   addEventListener('pointermove',function(e){pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!running){running=true;requestAnimationFrame(draw)}});
@@ -117,6 +117,23 @@ body.still #glow i{animation:none}body.still #trail{display:none}
     for(var i=1;i<pts.length;i++){var a=Math.max(0,1-(now-pts[i].t)/350);g.strokeStyle='rgba(192,132,252,'+a+')';g.lineWidth=1+7*a;g.beginPath();g.moveTo(pts[i-1].x,pts[i-1].y);g.lineTo(pts[i].x,pts[i].y);g.stroke()}
     if(pts.length)requestAnimationFrame(draw);else running=false;
   }
+})();
+</script>
+<style>
+html{background:#05020b}body{background:transparent!important}
+header{background:none!important}header::before{display:none}
+#glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:linear-gradient(135deg,#000 0%,#14052b 14%,#5b16b0 28%,#0a0316 44%,#000 52%,#3d0d80 68%,#8b2cf5 80%,#12042a 92%,#000 100%);
+  background-size:300% 300%;background-position:var(--p,0%) var(--p,0%)}
+#glow::after{content:"";position:absolute;inset:-50%;background:radial-gradient(circle at center,#a855f755,transparent 30%);animation:sweep 14s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translate(-30%,-30%)}to{transform:translate(30%,30%)}}
+body.still #glow::after{animation:none}
+</style>
+<script>
+(function(){
+  var glow=document.getElementById('glow'),waiting=false;
+  function move(){var max=document.documentElement.scrollHeight-innerHeight;glow.style.setProperty('--p',(max>0?scrollY/max*100:0)+'%');waiting=false}
+  addEventListener('scroll',function(){if(!waiting){waiting=true;requestAnimationFrame(move)}},{passive:true});addEventListener('resize',move);move();
 })();
 </script>
 </body></html>
