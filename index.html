@@ -38,7 +38,11 @@ footer{text-align:center;padding:32px}
 <script>function drop(i){i.remove();if(!document.querySelector('#shots img'))document.querySelectorAll('.s').forEach(e=>e.remove())}</script><script>
 (function(){
   var owner=location.hostname.split('.')[0], repo=location.pathname.split('/')[1]||location.hostname;
-  fetch('https://api.github.com/repos/'+owner+'/'+repo+'/releases?per_page=100')
+  var shown=0, clicked=false, last=0;
+  function show(n){shown=Math.max(shown,n);document.querySelectorAll('.count').forEach(function(p){p.textContent=shown.toLocaleString()+' downloads';p.hidden=false})}
+  function load(){
+  if(Date.now()-last<30000)return;last=Date.now();
+  fetch('https://api.github.com/repos/'+owner+'/'+repo+'/releases?per_page=100',{cache:'no-cache'})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(list){
       var total=127, latest='';   // 127 = downloads shared through a friend's Discord server, which GitHub cannot see
@@ -47,8 +51,14 @@ footer{text-align:center;padding:32px}
       })});
       if(!latest)return;
       document.querySelectorAll('a[download]').forEach(function(l){l.href=latest});
-      document.querySelectorAll('.count').forEach(function(p){p.textContent=total.toLocaleString()+(total===1?' download':' downloads');p.hidden=false});
+      show(total);
     }).catch(function(){});
+  }
+  load();
+  setInterval(function(){if(!document.hidden)load()},120000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+  // Count this visitor's first download click at once; GitHub's own total catches up afterwards.
+  document.querySelectorAll('a[download]').forEach(function(l){l.addEventListener('click',function(){if(!clicked&&shown){clicked=true;show(shown+1)}})});
 })();
 </script><style>
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
