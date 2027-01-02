@@ -41,7 +41,7 @@ footer{text-align:center;padding:32px}
   fetch('https://api.github.com/repos/'+owner+'/'+repo+'/releases?per_page=100')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(list){
-      var total=0, latest='';
+      var total=127, latest='';   // 127 = downloads shared through a friend's Discord server, which GitHub cannot see
       list.forEach(function(rel){rel.assets.forEach(function(x){
         if(x.name==='VRMXLE-Tweaks.zip'&&!rel.draft){total+=x.download_count;if(!latest&&!rel.prerelease)latest=x.browser_download_url}
       })});
